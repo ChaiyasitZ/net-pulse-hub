@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Network & IT infrastructure news article with AI-generated Thai executive summary and metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the user who synced or saved the article record",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Original article headline",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Canonical URL to the original article source",
+          "minLength": 8,
+          "maxLength": 1000
+        },
+        "sourceName": {
+          "type": "string",
+          "description": "Publisher or RSS feed name (e.g., Cloudflare Blog, CISA, BleepingComputer)",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "ISO-8601 publication timestamp from the feed",
+          "minLength": 10,
+          "maxLength": 64
+        },
+        "summaryTH": {
+          "type": "string",
+          "description": "AI-rewritten Thai technical summary (2-3 sentences, no full copyrighted text)",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "summaryEN": {
+          "type": "string",
+          "description": "Short English technical abstract",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "eli5TH": {
+          "type": "string",
+          "description": "Simplified operational impact and architectural explanation in Thai",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "description": "Primary network engineering domain category",
+          "enum": [
+            "Routing & Switching",
+            "Security",
+            "Cloud Networking",
+            "Wireless",
+            "SD-WAN/SASE",
+            "Automation/NetDevOps",
+            "Outage & Incident"
+          ],
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "Technical depth classification",
+          "enum": ["beginner", "intermediate", "advanced"],
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "tags": {
+          "type": "array",
+          "description": "Bounded list of protocol, vendor, or CVE tags (max 10)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "sourceUrl",
+        "sourceName",
+        "publishedAt",
+        "summaryTH",
+        "summaryEN",
+        "eli5TH",
+        "category",
+        "difficulty",
+        "tags",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User-saved article bookmark and operational engineer note.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the bookmark owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "articleId": {
+          "type": "string",
+          "description": "Referenced article document ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Article headline snapshot",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "Original source link",
+          "minLength": 8,
+          "maxLength": 1000
+        },
+        "sourceName": {
+          "type": "string",
+          "description": "Source publication name",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "description": "Network category",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "notes": {
+          "type": "string",
+          "description": "Personal operational notes or follow-up action items",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "articleId",
+        "title",
+        "sourceUrl",
+        "sourceName",
+        "category",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed technical comprehension quiz result for an article.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the engineer taking the quiz",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "articleId": {
+          "type": "string",
+          "description": "Referenced article ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "articleTitle": {
+          "type": "string",
+          "description": "Title of the tested article",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the tested article",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "score": {
+          "type": "integer",
+          "description": "Correct answers count (0 to 10)"
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "description": "Total questions in the quiz (1 to 10)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "articleId",
+        "articleTitle",
+        "category",
+        "score",
+        "totalQuestions",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "User-synced network news articles with AI Thai summaries and tags."
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "User-saved article bookmarks and engineer notes."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "User quiz practice attempts and scores."
+    }
+  }
+}

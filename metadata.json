@@ -1,0 +1,6 @@
+{
+  "name": "NetPulse TH — Network & Infrastructure Intelligence Hub",
+  "description": "ศูนย์รวมข่าวสารวิศวกรรมเครือข่าย ความปลอดภัยไซเบอร์ และโครงสร้างพื้นฐานไอทีเฉพาะทาง พร้อมระบบสรุปข่าวภาษาไทยด้วย AI คลังศัพท์เทคนิค และแบบทดสอบความรู้สำหรับวิศวกรเครือข่าย",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
